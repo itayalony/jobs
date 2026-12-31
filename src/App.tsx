@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom';
 
 import JobsAppBar from './components/Application-Header/JobsAppBar';
+import JobsAppFooter from './components/Application-Footer/JobsAppFooter';
 import rootStore from './store/RootStore';
 import JobsAppBody from './components/Home-Page/JobsAppBody';
 import PersonalZone from './components/Personal-Zone/PersonalZone';
@@ -26,6 +27,7 @@ const App: React.FC<{}> = (): JSX.Element => {
           <Route path='/personal' component={PersonalZone} />
           <Route exact path="/" component={JobsAppBody} />
         </Switch>
+        <JobsAppFooter />
       </Router>
     </Provider>
   );
