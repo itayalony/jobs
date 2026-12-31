@@ -1,7 +1,8 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import { ITALIC_FONT } from '../../../../assets/projectJSS/Fonts';
+import { cardBackground, cardShadowColor, mainTextColor, secondaryTextColor } from '../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         root: {
             maxWidth: 345,
@@ -29,7 +30,7 @@ const useStyles = makeStyles((theme) =>
             paddingRight: '100px'
         },
         job: {
-            boxShadow: "14px 0px 8px 2px #bbbbbb, -14px 0px 8px 2px #bbbbbb",
+            boxShadow: `14px 0px 8px 2px ${cardShadowColor(theme)}, -14px 0px 8px 2px ${cardShadowColor(theme)}`,
             marginBottom: "30px",
             display: "flex",
             flexDirection: "row",
@@ -65,7 +66,7 @@ const useStyles = makeStyles((theme) =>
         candidates: {
             display: "flex",
             flexDirection: "column",
-            color: "#a59e9e",
+            color: secondaryTextColor(theme),
             fontSize: "medium",
             fontWeight: 400,
             lineHeight: 1.6
@@ -109,13 +110,13 @@ const useStyles = makeStyles((theme) =>
         },
         jobContentTitle: {
             fontWeight: "bold",
-            color: "#595959",
+            color: mainTextColor(theme),
         },
         jobFooter: {
             width: "20%",
             display: "flex",
             flexDirection: "row",
-            backgroundColor: "#F8F9FC",
+            backgroundColor: cardBackground(theme),
             justifyContent: "space-around",
 
         },

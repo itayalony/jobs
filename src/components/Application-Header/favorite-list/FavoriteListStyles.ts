@@ -1,7 +1,8 @@
-import { createStyles } from '@material-ui/core';
+import { createStyles, Theme } from '@material-ui/core';
 import { YELLOW_STAR_COLOR, LIGHT_COLOR_TEXT } from '../../../assets/projectJSS/Colors';
+import { mainTextColor, secondaryTextColor, cardBackground } from '../../../assets/projectJSS/theme';
 
-const styles = () => createStyles({
+const styles = (theme: Theme) => createStyles({
     starIcon: {
         fontSize: '50px'
     },
@@ -30,7 +31,7 @@ const styles = () => createStyles({
         fontWeight: "bold",
         fontSize: "24px",
         marginBottom: "10px",
-        color: "#595959",
+        color: mainTextColor(theme),
         maxWidth: '85%'
     },
     favoriteTag: {
@@ -45,7 +46,7 @@ const styles = () => createStyles({
         overflow: 'hidden',
         whiteSpace: 'nowrap',
         textOverflow: 'ellipsis',
-        color: "#a59e9e",
+        color: secondaryTextColor(theme),
         fontSize: "medium",
         fontWeight: 400,
         lineHeight: 1.6
@@ -54,11 +55,11 @@ const styles = () => createStyles({
         width: '100%',
         color: "#21BD90",
         fontSize: "22px",
-        backgroundColor: "#F8F9FC",
+        backgroundColor: cardBackground(theme),
         flexGrow: 1,
         '&:hover': {
             color: "#64e4bf",
-            backgroundColor: "#F8F9FC"
+            backgroundColor: cardBackground(theme)
         }
     },
     viewIcon: {

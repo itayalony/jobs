@@ -1,9 +1,10 @@
 import makeStyles from '@material-ui/core/styles/makeStyles';
+import { createStyles, Theme } from '@material-ui/core/styles';
 import { THEME_COLOR,
          LIGHT_COLOR_TEXT,
-         TEXT_AND_ICONS_ADS_BACKGROUND_COLOR, 
-         BOX_SHADOW} from '../../../../../assets/projectJSS/Colors';
+         BOX_SHADOW, DARK_MODE_BORDER_COLOR } from '../../../../../assets/projectJSS/Colors';
 import { ITALIC_FONT } from '../../../../../assets/projectJSS/Fonts';
+import { byMode, cardBackground } from '../../../../../assets/projectJSS/theme';
 
 const postPadding = "1vw";
 const TEXT_FIELD_HEIGHT = "48px";
@@ -11,7 +12,7 @@ const ROW_TEXT_FIELD_HEIGHT_PADDING = "2.5vh";
 const HALF_ROW_TEXT_FIELD_HEIGHT_PADDING = "1.25vh";
 const MINIMAL_HEIGHT_PADDING = "1em";
 
-const styles = makeStyles({
+const styles = makeStyles((theme: Theme) => createStyles({
     dialogPaper: {
       width: "40vw"
     },
@@ -83,7 +84,7 @@ const styles = makeStyles({
     datePicker: {
         width: "11.5ch",
         height: "4ch",
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR
+        backgroundColor: cardBackground(theme)
     },
     datePickerInput: {
         textAlign: "center"
@@ -125,7 +126,7 @@ const styles = makeStyles({
     jobDescriptionArea: {
         marginTop: '2px',
         width: `calc(100% - 3 * ${postPadding})`,
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR,
+        backgroundColor: cardBackground(theme),
         marginLeft: `calc(2 * ${postPadding})`,
         ...BOX_SHADOW
     },
@@ -147,7 +148,7 @@ const styles = makeStyles({
         marginTop: HALF_ROW_TEXT_FIELD_HEIGHT_PADDING,
     },
     jobNicknameText: {
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR,
+        backgroundColor: cardBackground(theme),
         width: "40ch"
     },
     contactInfo: {
@@ -158,7 +159,7 @@ const styles = makeStyles({
     },
     contactNicknameText: {
         fontStyle: ITALIC_FONT,
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR,
+        backgroundColor: cardBackground(theme),
         width: "17ch"
     },
     // contactNicknameLabel: {
@@ -168,7 +169,7 @@ const styles = makeStyles({
     //     }
     // },
     contactPhoneSuffix: {
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR,
+        backgroundColor: cardBackground(theme),
         fontStyle: ITALIC_FONT,
         marginLeft: '1ch',
         marginRight: '2ch',
@@ -211,7 +212,7 @@ const styles = makeStyles({
     dashLine: {
         width: "100%",
         marginRight: "2px",
-        borderBottom: "1px solid black",
+        borderBottom: `1px solid ${byMode(theme, 'black', DARK_MODE_BORDER_COLOR)}`,
         marginBottom: '0.75em'
     },
     checkboxField: {
@@ -230,7 +231,7 @@ const styles = makeStyles({
         height: "4ch",
         width: "11.5ch",
         marginRight: "1.25ch",
-        backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR
+        backgroundColor: cardBackground(theme)
     },
     seniorityNumberText: { 
         padding: 'unset !important',
@@ -240,6 +241,6 @@ const styles = makeStyles({
     seniorityNumberInputLabel: {
         fontStyle: ITALIC_FONT
     },
-});
+}));
 
 export default styles;

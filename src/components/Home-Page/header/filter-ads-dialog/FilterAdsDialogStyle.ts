@@ -1,6 +1,9 @@
 import makeStyles from '@material-ui/core/styles/makeStyles';
+import { createStyles, Theme } from '@material-ui/core/styles';
+import { byMode, lightButtonBackground } from '../../../../assets/projectJSS/theme';
+import { DARK_MODE_TEXT } from '../../../../assets/projectJSS/Colors';
 
-const styles = makeStyles({
+const styles = makeStyles((theme: Theme) => createStyles({
     scrollPaper: {
         justifyContent: 'end',
         alignItems: 'end',
@@ -35,8 +38,8 @@ const styles = makeStyles({
         justifyContent: 'end',
     },
     confirmButton: {
-        color: 'rgb(127,127,127)',
-        backgroundColor: 'rgb(255,255,255)',
+        color: byMode(theme, 'rgb(127,127,127)', DARK_MODE_TEXT),
+        backgroundColor: lightButtonBackground(theme),
         '&:hover': {
             backgroundColor: `#00d699`,
         },
@@ -52,6 +55,6 @@ const styles = makeStyles({
         margin: '0 10px',
         fontSize: '0.9em',
     },
-});
+}));
 
 export default styles;

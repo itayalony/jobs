@@ -1,6 +1,7 @@
 import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import { TEXT_AND_ICONS_ADS_COLOR } from '../../../assets/projectJSS/Colors';
 import { ITALIC_FONT } from '../../../assets/projectJSS/Fonts';
+import { cardBackground, cardShadowColor, mainTextColor, secondaryTextColor } from '../../../assets/projectJSS/theme';
 
 const JOB_PADDING_BOTTOM: string = '15px'
 
@@ -20,7 +21,7 @@ const styles = (theme: Theme) => createStyles({
 
     },
     job: {
-        boxShadow: "14px 0px 8px 2px #bbbbbb, -14px 0px 8px 2px #bbbbbb",
+        boxShadow: `14px 0px 8px 2px ${cardShadowColor(theme)}, -14px 0px 8px 2px ${cardShadowColor(theme)}`,
         marginBottom: "30px",
         display: "flex",
         flexDirection: "row",
@@ -41,7 +42,7 @@ const styles = (theme: Theme) => createStyles({
         fontWeight: "bold",
         fontSize: "24px",
         marginBottom: "10px",
-        color: "#595959",
+        color: mainTextColor(theme),
         textOverflow: 'ellipsis',
         overflow: 'hidden',
         whiteSpace: 'nowrap'
@@ -55,7 +56,7 @@ const styles = (theme: Theme) => createStyles({
     jobSecondaryTitles: {
         display: "flex",
         flexDirection: "column",
-        color: "#a59e9e",
+        color: secondaryTextColor(theme),
         fontSize: "medium",
         fontWeight: 400,
         lineHeight: 1.6
@@ -80,20 +81,20 @@ const styles = (theme: Theme) => createStyles({
     },
     jobContentTitle: {
         fontWeight: "bold",
-        color: "#595959",
+        color: mainTextColor(theme),
         marginLeft: "0.5vw"
     },
     jobFooter: {
         width: "16vw",
         display: "flex",
         flexDirection: "row",
-        backgroundColor: "#F8F9FC",
+        backgroundColor: cardBackground(theme),
         justifyContent: "space-around",
         height: `calc(100% + ${JOB_PADDING_BOTTOM})`
     },
     jobBtn: {
         color: "#21BD90",
-        backgroundColor: '#F8F9FC',
+        backgroundColor: cardBackground(theme),
         fontSize: "22px",
         width: '8vw',
         display: 'flex',
@@ -152,7 +153,7 @@ const styles = (theme: Theme) => createStyles({
         maxHeight: "18px"
     },
     isntDamachIcon: {
-        color: "#a59e9e",
+        color: secondaryTextColor(theme),
         maxHeight: "18px"
     }
 });

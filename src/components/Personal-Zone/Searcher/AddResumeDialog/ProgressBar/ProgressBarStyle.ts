@@ -1,7 +1,8 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import {  THEME_COLOR, THEME_HOVER_COLOR } from '../../../../../assets/projectJSS/Colors';
+import { borderColor } from '../../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         root: {
             width: "96%"
@@ -24,7 +25,7 @@ const useStyles = makeStyles((theme) =>
             padding: 3 * 3
         },
         stepContent: {
-            borderRight: '2px solid #d6d6d6',
+            borderRight: `2px solid ${borderColor(theme)}`,
             marginRight: '19px',
             paddingRight: '20px',
             paddingLeft: '8px',
@@ -41,7 +42,7 @@ const useStyles = makeStyles((theme) =>
         stepper: {
             padding: 0,
             '& .MuiStepConnector-lineVertical': {
-                borderRight: '2px solid #d6d6d6',
+                borderRight: `2px solid ${borderColor(theme)}`,
                 borderLeftStyle: 'none',
                 borderLeftWidth: 0,
             },

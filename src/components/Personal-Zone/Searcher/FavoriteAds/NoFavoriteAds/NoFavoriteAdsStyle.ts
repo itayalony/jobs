@@ -1,7 +1,8 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import {  THEME_COLOR, THEME_HOVER_COLOR } from '../../../../../assets/projectJSS/Colors';
+import { contentTextColor } from '../../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         root: {
             display: 'flex',
@@ -17,7 +18,7 @@ const useStyles = makeStyles((theme) =>
             lineHeight: 1.4,
             fontSize: '16pt',
             fontWeight: 500,
-            color: '#686868',
+            color: contentTextColor(theme),
             marginBottom: '15px'
         },
         jobsBtn: {

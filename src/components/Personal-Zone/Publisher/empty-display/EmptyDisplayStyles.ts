@@ -1,7 +1,7 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
-import { DARK_TEXT_COLOR } from '../../../../assets/projectJSS/Colors';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
+import { mainTextColor } from '../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         root: {
             display: 'flex',
@@ -18,7 +18,7 @@ const useStyles = makeStyles((theme) =>
             fontFamily: 'Assistant',
             fontSize: 'xx-large',
             fontWeight: 'bolder',
-            color: DARK_TEXT_COLOR,
+            color: mainTextColor(theme),
             marginBottom: '1.5vh'
         },
         messageBody: {

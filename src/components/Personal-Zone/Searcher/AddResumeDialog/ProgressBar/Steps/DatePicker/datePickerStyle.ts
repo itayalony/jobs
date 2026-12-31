@@ -1,13 +1,13 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
-import { TEXT_AND_ICONS_ADS_BACKGROUND_COLOR, } from '../../../../../../../assets/projectJSS/Colors';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import { ITALIC_FONT } from '../../../../../../../assets/projectJSS/Fonts';
+import { cardBackground } from '../../../../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         datePicker: {
             width: "14ch",
             height: "4ch",
-            backgroundColor: TEXT_AND_ICONS_ADS_BACKGROUND_COLOR
+            backgroundColor: cardBackground(theme)
         },
         datePickerInput: {
             textAlign: "center"
