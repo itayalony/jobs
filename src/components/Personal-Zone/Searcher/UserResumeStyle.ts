@@ -1,7 +1,8 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
-import {  THEME_COLOR, THEME_HOVER_COLOR } from '../../../assets/projectJSS/Colors';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
+import {  THEME_COLOR, THEME_HOVER_COLOR, DARK_MODE_CARD_BACKGROUND } from '../../../assets/projectJSS/Colors';
+import { byMode, contentTextColor, lightButtonBackground, mainTextColor } from '../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         root: {
             padding: '2vh 2vw',
@@ -23,7 +24,7 @@ const useStyles = makeStyles((theme) =>
             lineHeight: 1.4,
             fontSize: '16pt',
             fontWeight: 500,
-            color: '#686868'
+            color: contentTextColor(theme)
         },
         avatar: {
             color: '#fafafa',
@@ -35,15 +36,15 @@ const useStyles = makeStyles((theme) =>
             alignSelf: 'center'
         },
         headline: {
-            color: '#595959',
+            color: mainTextColor(theme),
             fontSize: '24pt',
             fontWeight: 'bold'
         },
         resumeLink: {
-            backgroundColor: '#FFFFFF',
+            backgroundColor: lightButtonBackground(theme),
             color: THEME_COLOR,
             '&:hover': {
-                backgroundColor: '#fffefe',
+                backgroundColor: byMode(theme, '#fffefe', DARK_MODE_CARD_BACKGROUND),
                 color: THEME_HOVER_COLOR
             },
             width: '12vw',

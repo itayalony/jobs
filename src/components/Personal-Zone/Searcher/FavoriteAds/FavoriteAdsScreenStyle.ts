@@ -1,6 +1,7 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
+import { mainTextColor } from '../../../../assets/projectJSS/theme';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         adList: {
             display: "flex",
@@ -23,7 +24,7 @@ const useStyles = makeStyles((theme) =>
             paddingRight: '100px'
         },
         favoriteTitle: {
-            color: '#595959',
+            color: mainTextColor(theme),
             fontSize: '30px',
             fontWeight: 'bold',
             margin: '33px 79px 0px 0px'

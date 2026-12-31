@@ -11,6 +11,7 @@ import JobsAppFooter from './components/Application-Footer/JobsAppFooter';
 import rootStore from './store/RootStore';
 import JobsAppBody from './components/Home-Page/JobsAppBody';
 import PersonalZone from './components/Personal-Zone/PersonalZone';
+import ThemedApp from './ThemedApp';
 
 
 const App: React.FC<{}> = (): JSX.Element => {
@@ -20,15 +21,17 @@ const App: React.FC<{}> = (): JSX.Element => {
       rootStore={rootStore}
       adsStore={rootStore.adsStore}
       userStore={rootStore.userStore}
+      themeStore={rootStore.themeStore}
     >
-      <Router>
-        <JobsAppBar />
-        <Switch>
-          <Route path='/personal' component={PersonalZone} />
-          <Route exact path="/" component={JobsAppBody} />
-        </Switch>
-        <JobsAppFooter />
-      </Router>
+      <ThemedApp>
+        <Router>
+          <JobsAppBar />
+          <Switch>
+            <Route path='/personal' component={PersonalZone} />
+            <Route exact path="/" component={JobsAppBody} />
+          </Switch>
+        </Router>
+      </ThemedApp>
     </Provider>
   );
 }
