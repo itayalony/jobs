@@ -1,6 +1,8 @@
-import { makeStyles, createStyles } from '@material-ui/core/styles';
+import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
+import { borderColor, byMode } from '../../../../../../assets/projectJSS/theme';
+import { DARK_MODE_LINK_COLOR } from '../../../../../../assets/projectJSS/Colors';
 
-const useStyles = makeStyles((theme) =>
+const useStyles = makeStyles((theme: Theme) =>
     createStyles({
         personalDetailsContainer: {
             display: 'flex',
@@ -16,7 +18,7 @@ const useStyles = makeStyles((theme) =>
         previousJobsContainer: {
             display: 'flex',
             flexDirection: 'column',
-            borderRight: '2px solid #d6d6d6',
+            borderRight: `2px solid ${borderColor(theme)}`,
             paddingRight: '5px',
             marginBottom: '60px',
             '&:last-child': {
@@ -70,7 +72,7 @@ const useStyles = makeStyles((theme) =>
             margin: '10px'
         },
         nextJobBtn: {
-            color: 'blue',
+            color: byMode(theme, 'blue', DARK_MODE_LINK_COLOR),
             '&:hover': {
                 backgroundColor: 'transparent',
                 textDecoration: 'underline'

@@ -12,6 +12,7 @@ import Avatar from '@material-ui/core/Avatar';
 import  jobsLogo from '../../assets/images/jobsLogo.png';
 import { UserStore } from '../../store/UserStore';
 import FavoriteList from './favorite-list/FavoriteList';
+import ThemeModeToggle from './ThemeModeToggle';
 import styles from './JobsAppBarStyle';
 
 interface AppBarDataProps extends WithStyles<typeof styles> {
@@ -26,6 +27,7 @@ const JobsAppBar: React.FC<AppBarDataProps> = (props): JSX.Element => {
     const getUserDetails = (): JSX.Element => {
         return (
             <div className={classes.userDetails}>
+                <ThemeModeToggle />
                 {!userStore.getUser.isRamad && <FavoriteList/>}
                 <Link to='/personal'>
                     <Avatar className={classes.avatar}>
